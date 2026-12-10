@@ -23,11 +23,16 @@ const ROOT = join(import.meta.dirname, "..");
 const ENTITIES = { "&amp;": "&", "&lt;": "<", "&gt;": ">", "&quot;": '"', "&#x27;": "'", "&#39;": "'" };
 
 function decode(html) {
-  return html
-    .replace(/<[^>]+>/g, "")
-    .replace(/&(?:amp|lt|gt|quot|#x27|#39);/g, (entity) => ENTITIES[entity])
-    .replace(/\s+/g, " ")
-    .trim();
+  let text = html;
+  let previous;
+  do {
+    previous = text;
+    text = text
+      .replace(/&(?:amp|lt|gt|quot|#x27|#39);/g, (entity) => ENTITIES[entity])
+      .replace(/<[^>]+>/g, "");
+  } while (text !== previous);
+
+  return text.replace(/\s+/g, " ").trim();
 }
 
 /** Every page we serve: the sitemap, plus noindex tool pages and hidden blog posts. */
