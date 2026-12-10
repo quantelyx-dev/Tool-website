@@ -22,17 +22,28 @@ const ROOT = join(import.meta.dirname, "..");
 
 const ENTITIES = { "&amp;": "&", "&lt;": "<", "&gt;": ">", "&quot;": '"', "&#x27;": "'", "&#39;": "'" };
 
-function decode(html) {
-  let text = html;
-  let previous;
-  do {
-    previous = text;
-    text = text
-      .replace(/&(?:amp|lt|gt|quot|#x27|#39);/g, (entity) => ENTITIES[entity])
-      .replace(/<[^>]+>/g, "");
-  } while (text !== previous);
+/**
+ * Drops tags by scanning characters instead of using a regex, which cannot be
+ * tricked by nested or split tags. The result is only compared, never rendered.
+ */
+function stripTags(html) {
+  let text = "";
+  let insideTag = false;
 
-  return text.replace(/\s+/g, " ").trim();
+  for (const char of html) {
+    if (char === "<") insideTag = true;
+    else if (char === ">" && insideTag) insideTag = false;
+    else if (!insideTag) text += char;
+  }
+  return text;
+}
+
+/** Visible text of an HTML fragment. Tags go first, then entities are decoded exactly once. */
+function decode(html) {
+  return stripTags(html)
+    .replace(/&(?:amp|lt|gt|quot|#x27|#39);/g, (entity) => ENTITIES[entity])
+    .replace(/\s+/g, " ")
+    .trim();
 }
 
 /** Every page we serve: the sitemap, plus noindex tool pages and hidden blog posts. */
