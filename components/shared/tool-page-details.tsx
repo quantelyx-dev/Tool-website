@@ -3,6 +3,8 @@ import type { ToolFaq } from '@/components/shared/faq-list';
 import { ToolContentSection } from '@/components/shared/tool-content-section';
 import { ToolDisclaimer } from '@/components/shared/tool-disclaimer';
 import { ToolFaqSection } from '@/components/shared/tool-faq-section';
+import { JsonLd } from '@/lib/seo/json-ld';
+import { webApplicationJsonLd } from '@/lib/seo/structured-data';
 import { getToolContent } from '@/lib/tool-content';
 
 type ToolPageDetailsProps = {
@@ -13,9 +15,12 @@ type ToolPageDetailsProps = {
 /** Everything below the interactive tool: notice, explainer, guide promo, and FAQ. */
 export function ToolPageDetails({ toolLink, faqs }: ToolPageDetailsProps) {
   const content = getToolContent(toolLink);
+  // Null for tools that are not in the registry (the hidden, noindex generators).
+  const webApplication = webApplicationJsonLd(toolLink);
 
   return (
     <>
+      {webApplication ? <JsonLd data={webApplication} /> : null}
       {content?.disclaimer ? (
         <ToolDisclaimer toolLink={toolLink} variant={content.disclaimer} />
       ) : null}

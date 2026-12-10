@@ -3,13 +3,12 @@ import { HomeToolDirectory } from '@/components/home-tool-directory';
 import { SearchBar } from '@/components/search-bar';
 import { faqs } from '@/lib/home-data';
 import type { Metadata } from 'next';
-import { BRAND_NAME } from '@/lib/site-config';
+import { BRAND_NAME, OWNER } from '@/lib/site-config';
 
 export const metadata: Metadata = {
   alternates: { canonical: '/' },
   title: `${BRAND_NAME} — Free Online Tools & Calculators`,
-  description:
-    'Free online tools for developers and everyday users. Generate test data, calculate compound interest, explore astrology, and more. No sign-up required.',
+  description: `${BRAND_NAME} is a free tools and calculators website operated by ${OWNER.name}. Generate test data, run calculations, and use developer utilities. No sign-up.`,
   keywords: [
     'free online tools',
     'developer utilities',

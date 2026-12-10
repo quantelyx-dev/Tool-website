@@ -83,6 +83,7 @@ module.exports = {
     "/icon.png",
     "/robots.txt",
     "/ads.txt",
+    "/llms.txt",
     // Generated social images (opengraph-image routes) are not pages.
     "/opengraph-image",
     "/*/opengraph-image",
