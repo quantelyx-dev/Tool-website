@@ -8,6 +8,8 @@ import { Footer } from '@/components/footer';
 import { ThemeProvider } from '@/components/theme-provider';
 import { ConsentManager } from '@/components/consent/consent-manager';
 import { Toaster } from '@/components/lazy-toaster';
+import { JsonLd } from '@/lib/seo/json-ld';
+import { organizationJsonLd, websiteJsonLd } from '@/lib/seo/structured-data';
 import { siteUrl, BRAND_NAME } from '@/lib/site-config';
 
 const GA_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID ?? '';
@@ -60,6 +62,8 @@ export default function RootLayout({
         inter.variable,
       )}>
       <body className='min-h-full flex flex-col'>
+        <JsonLd data={organizationJsonLd()} />
+        <JsonLd data={websiteJsonLd()} />
         <ThemeProvider
           attribute='class'
           defaultTheme='system'

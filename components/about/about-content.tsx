@@ -13,8 +13,9 @@ export function AboutContent({ className }: { className?: string }) {
     <div className={cn('max-w-3xl py-6', className)}>
       <h1 className='mb-4 text-3xl font-bold tracking-tight sm:text-4xl'>About Us</h1>
       <p className={TEXT_CLASS}>
-        {BRAND_NAME} is a free collection of calculators, test-data generators, and
-        developer utilities. You can use every tool without creating an account.
+        {BRAND_NAME} is a free tools and calculators website operated by {OWNER.name}.
+        It is a collection of calculators, test-data generators, and developer
+        utilities, and you can use every tool without creating an account.
       </p>
 
       <h2 className={HEADING_CLASS}>Who runs this site</h2>
