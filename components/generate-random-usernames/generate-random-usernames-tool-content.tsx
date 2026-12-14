@@ -212,7 +212,7 @@ export function GenerateRandomUsernamesToolContent({
           className="mt-10 min-w-0 w-full sm:mt-12 lg:mt-14"
           variants={fadeUpVariants(reducedMotion)}
         >
-          <div className="mx-auto max-w-3xl space-y-8 sm:space-y-10">
+          <div className="mx-auto max-w-3xl">
             <Card className="py-0 shadow-xs ring-1 ring-foreground/10">
               <CardHeader className="space-y-2 border-b border-border/80 px-4 py-3 [.border-b]:pb-3">
                 <div className="flex items-start gap-3.5 sm:items-center">
@@ -289,7 +289,7 @@ export function GenerateRandomUsernamesToolContent({
               </CardContent>
             </Card>
 
-            <div className="relative min-h-32 sm:min-h-30">
+            <div className="relative mt-8 empty:hidden sm:mt-10">
               <AnimatePresence mode="wait">
                 {loading ? (
                   <motion.div
