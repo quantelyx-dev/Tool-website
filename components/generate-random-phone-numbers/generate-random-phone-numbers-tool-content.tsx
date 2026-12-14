@@ -129,7 +129,7 @@ export function GenerateRandomPhoneNumbersToolContent({
           className={cn("mt-10 min-w-0 w-full sm:mt-12 lg:mt-14")}
           variants={fadeUpVariants(reducedMotion)}
         >
-          <div className={cn("mx-auto max-w-3xl space-y-8 sm:space-y-10")}>
+          <div className={cn("mx-auto max-w-3xl")}>
             <PhoneGeneratorControls
               country={country}
               loading={loading}
@@ -141,7 +141,7 @@ export function GenerateRandomPhoneNumbersToolContent({
             <motion.div
               ref={resultsRef}
               variants={fadeUpVariants(reducedMotion)}
-              className={cn("mx-auto max-w-3xl")}
+              className={cn("mx-auto mt-8 max-w-3xl empty:hidden sm:mt-10")}
             >
               <AnimatePresence initial={false}>
                 {generated ? (

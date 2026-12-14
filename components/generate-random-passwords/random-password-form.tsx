@@ -82,7 +82,7 @@ export function RandomPasswordForm({
       ref={panelRef}
       className={cn('mt-10 min-w-0 w-full sm:mt-12 lg:mt-14', className)}
       variants={fadeUpVariants(reducedMotion)}>
-      <div className={cn('mx-auto max-w-3xl space-y-8 sm:space-y-10')}>
+      <div className={cn('mx-auto max-w-3xl')}>
         <Card className={cn('py-0 shadow-xs ring-1 ring-foreground/10')}>
           <CardHeader className={cn('space-y-2 border-b border-border/80 px-4 py-3 [.border-b]:pb-3')}>
             <div className={cn('flex items-start gap-3.5 sm:items-center')}>
@@ -178,7 +178,7 @@ export function RandomPasswordForm({
         <motion.div
           ref={resultsRef}
           variants={fadeUpVariants(reducedMotion)}
-          className={cn('mx-auto max-w-3xl')}>
+          className={cn('mx-auto mt-8 max-w-3xl empty:hidden sm:mt-10')}>
           <AnimatePresence initial={false}>
             {values.length > 0 ? (
               <GenerateRandomPasswordsResultCard
