@@ -6,6 +6,7 @@ import { cn } from '@/lib/utils';
 import { Navbar } from '@/components/navbar';
 import { Footer } from '@/components/footer';
 import { ThemeProvider } from '@/components/theme-provider';
+import { HideOnEmbed } from '@/components/hide-on-embed';
 import { ConsentManager } from '@/components/consent/consent-manager';
 import { Toaster } from '@/components/lazy-toaster';
 import { JsonLd } from '@/lib/seo/json-ld';
@@ -69,12 +70,18 @@ export default function RootLayout({
           defaultTheme='system'
           enableSystem
           disableTransitionOnChange>
-          <Navbar />
+          <HideOnEmbed>
+            <Navbar />
+          </HideOnEmbed>
           {children}
-          <Footer />
+          <HideOnEmbed>
+            <Footer />
+          </HideOnEmbed>
           <Toaster />
         </ThemeProvider>
-        <ConsentManager clarityProjectId={CLARITY_PROJECT_ID} />
+        <HideOnEmbed>
+          <ConsentManager clarityProjectId={CLARITY_PROJECT_ID} />
+        </HideOnEmbed>
       </body>
       {GA_ID && <GoogleAnalytics gaId={GA_ID} />}
     </html>
