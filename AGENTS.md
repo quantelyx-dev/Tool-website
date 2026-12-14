@@ -39,4 +39,6 @@ Every tool we ship must be paired with an SEO-optimized blog post and correct se
 8. Every tool needs a 300–600 word entry in `lib/tool-content/` (rendered by `ToolPageDetails`) and an `updatedAt` date in `TOOL_GROUPS` (used as the sitemap `lastmod`). Bump it when the tool or its content changes.
 7. No manual sitemap registration is needed — `next-sitemap` auto-discovers new `/tools/*` and `/blog/*` routes at build time from `next-sitemap.config.js`.
 
+9. Every new tool must be embeddable: add it to `EMBED_CONFIG` in `lib/embed.ts` (iframe height and its `useAnalytics` name) and to `EMBED_TOOLS` in `components/embed/embed-tool.tsx`. If it must not be framed on other sites (for example, it spends paid API quota), add its link to `NOT_EMBEDDABLE_LINKS` in `lib/not-embeddable.ts` instead, which also stops other sites framing its page. The build fails until one of these is done.
+
 ## Backend Coding rules

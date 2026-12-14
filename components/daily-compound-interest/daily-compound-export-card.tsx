@@ -156,9 +156,9 @@ export function DailyCompoundExportCard({
         </Button>
         <Separator />
         <p id={EXPORT_FOOTNOTE_ID} className="text-xs text-muted-foreground">
-          Excel and CSV carry full tabular snapshots. PDF today is an
-          explanatory companion (methodology plus your headline numbers); TOC,
-          richer tables, and chart inset will arrive in a future update.
+          Excel and CSV carry full tabular snapshots. The PDF is a formatted
+          report with a contents page, summary tables, a growth chart, and
+          methodology.
         </p>
       </CardContent>
     </Card>

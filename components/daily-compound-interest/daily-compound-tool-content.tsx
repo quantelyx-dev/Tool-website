@@ -64,8 +64,8 @@ export function DailyCompoundToolContent({
             projections using{' '}
             <span className='font-medium text-foreground'>daily compounding</span>
             , optional recurring contributions, and reinvestment semantics.
-            Charts and exports arrive in a later pass — run a calculation below
-            to see totals side-by-side as you iterate assumptions.
+            Run a calculation below to see the totals and a growth chart, then
+            export the results to Excel, CSV, or PDF.
           </p>
         </motion.header>
 

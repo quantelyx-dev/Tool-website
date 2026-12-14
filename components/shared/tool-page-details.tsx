@@ -1,4 +1,5 @@
 import { ToolBlogPromo } from '@/components/blog/tool-blog-promo';
+import { EmbedSnippet } from '@/components/shared/embed-snippet';
 import type { ToolFaq } from '@/components/shared/faq-list';
 import { ToolContentSection } from '@/components/shared/tool-content-section';
 import { ToolDisclaimer } from '@/components/shared/tool-disclaimer';
@@ -21,6 +22,7 @@ export function ToolPageDetails({ toolLink, faqs }: ToolPageDetailsProps) {
   return (
     <>
       {webApplication ? <JsonLd data={webApplication} /> : null}
+      <EmbedSnippet toolLink={toolLink} />
       {content?.disclaimer ? (
         <ToolDisclaimer toolLink={toolLink} variant={content.disclaimer} />
       ) : null}

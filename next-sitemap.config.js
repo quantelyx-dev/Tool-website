@@ -84,6 +84,8 @@ module.exports = {
     "/robots.txt",
     "/ads.txt",
     "/llms.txt",
+    // Noindex copies of the tools, made to be framed on other sites.
+    "/embed/*",
     // Generated social images (opengraph-image routes) are not pages.
     "/opengraph-image",
     "/*/opengraph-image",
